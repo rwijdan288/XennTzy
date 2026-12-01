@@ -1,0 +1,103 @@
+{
+  "_comment": "Xenntzy Website All-in-One Egg: Nginx + PHP 8.2 + Node.js 20 + Silent Cloudflare Tunnel + Interactive Console.",
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
+  "exported_at": "2026-12-01T21:46:00+07:00",
+  "name": "Xenntzy Website - Nginx PHP NodeJS Tunnel",
+  "author": "xenn@admin.com",
+  "description": "Egg website lengkap oleh Xenntzy: Nginx, PHP 8.2, Node.js 20 + npm, Cloudflare Tunnel silent di background, dan Console interaktif.",
+  "features": null,
+  "docker_images": {
+    "Xenntzy Website Runtime (GHCR Auto-Pull)": "ghcr.io/xenntzy/website-runtime:latest",
+    "Xenntzy Website Runtime (Local Node)": "~xenntzy/website-runtime:latest"
+  },
+  "file_denylist": [],
+  "startup": "/start.sh",
+  "config": {
+    "files": "{}",
+    "startup": "{\"done\":\"[xenntzy] Server ready\"}",
+    "logs": "{}",
+    "stop": "^C"
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/ash\nmkdir -p /mnt/server/www\n",
+      "container": "ghcr.io/pterodactyl/installers:alpine",
+      "entrypoint": "ash"
+    }
+  },
+  "variables": [
+    {
+      "name": "Cloudflare Tunnel Token",
+      "description": "Token Cloudflare Named Tunnel. Jika diisi, tunnel otomatis berjalan diam-diam di background tanpa log di Console.",
+      "env_variable": "CLOUDFLARE_TUNNEL_TOKEN",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Cloudflare Tunnel Enabled",
+      "description": "Set true/1 agar tunnel otomatis aktif saat Token diisi, atau false/0 untuk menonaktifkan sementara.",
+      "env_variable": "CLOUDFLARE_TUNNEL_ENABLED",
+      "default_value": "true",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|in:true,false,1,0",
+      "field_type": "text"
+    },
+    {
+      "name": "Node.js Auto Start Command",
+      "description": "Opsional: perintah auto-run website Node.js saat Start (contoh: npm start atau node index.js). Kosongkan jika hanya pakai Nginx/PHP atau jalankan manual lewat Console.",
+      "env_variable": "NODE_START_CMD",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Nginx Enabled",
+      "description": "Set true/1 untuk menjalankan Nginx, false/0 jika khusus Node.js saja.",
+      "env_variable": "NGINX_ENABLED",
+      "default_value": "true",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|in:true,false,1,0",
+      "field_type": "text"
+    },
+    {
+      "name": "PHP Enabled",
+      "description": "Set true/1 untuk PHP-FPM 8.2, false/0 untuk website statis saja.",
+      "env_variable": "PHP_ENABLED",
+      "default_value": "true",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|in:true,false,1,0",
+      "field_type": "text"
+    },
+    {
+      "name": "Web Port",
+      "description": "Port internal Nginx. Kosongkan agar otomatis mengikuti port alokasi server Pterodactyl.",
+      "env_variable": "WEB_PORT",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|integer|min:1|max:65535",
+      "field_type": "text"
+    },
+    {
+      "name": "Webroot",
+      "description": "Folder root untuk file website HTML/PHP.",
+      "env_variable": "WEBROOT",
+      "default_value": "/home/container/www",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string",
+      "field_type": "text"
+    }
+  ]
+}
