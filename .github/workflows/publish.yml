@@ -1,4 +1,4 @@
-name: Build and Publish Xenntzy Website Runtime
+name: Build and Publish Xenntzy Website Runtime (Multi-Node)
 
 on:
   push:
@@ -12,6 +12,10 @@ permissions:
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node_major: [18, 20, 22, 24]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -23,9 +27,13 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and push Docker image
+      - name: Build and push Docker image (Node ${{ matrix.node_major }})
         uses: docker/build-push-action@v6
         with:
           context: .
           push: true
-          tags: ghcr.io/rwijdan288/xenntzy:latest
+          build-args: |
+            NODE_MAJOR=${{ matrix.node_major }}
+          tags: |
+            ghcr.io/rwijdan288/xenntzy:node${{ matrix.node_major }}
+            ${{ matrix.node_major == 20 && 'ghcr.io/rwijdan288/xenntzy:latest' || '' }}
