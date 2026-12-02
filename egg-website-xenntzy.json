@@ -1,17 +1,19 @@
 {
-  "_comment": "Xenntzy Website All-in-One Egg: Nginx + PHP 8.2 + Node.js 20 + Silent Cloudflare Tunnel + Interactive Console.",
+  "_comment": "Xenntzy Website All-in-One Egg: Pilihan Node.js 18/20/22/24 + Nginx + PHP 8.2 + Silent Cloudflare Tunnel + Interactive Console.",
   "meta": {
     "version": "PTDL_v2",
     "update_url": null
   },
-  "exported_at": "2026-12-01T21:46:00+07:00",
+  "exported_at": "2026-12-02T07:05:00+07:00",
   "name": "Xenntzy Website - Nginx PHP NodeJS Tunnel",
   "author": "xenn@admin.com",
-  "description": "Egg website lengkap oleh Xenntzy: Nginx, PHP 8.2, Node.js 20 + npm, Cloudflare Tunnel silent di background, dan Console interaktif.",
+  "description": "Egg website lengkap oleh Xenntzy: Pilihan Node.js 18/20/22/24, Nginx, PHP 8.2, Cloudflare Tunnel silent di background, dan Console interaktif.",
   "features": null,
   "docker_images": {
-    "Xenntzy Website Runtime (GHCR Auto-Pull)": "ghcr.io/xenntzy/website-runtime:latest",
-    "Xenntzy Website Runtime (Local Node)": "~xenntzy/website-runtime:latest"
+    "Node.js 20 LTS + PHP 8.2 + Nginx": "ghcr.io/rwijdan288/xenntzy:node20",
+    "Node.js 22 LTS + PHP 8.2 + Nginx": "ghcr.io/rwijdan288/xenntzy:node22",
+    "Node.js 24 + PHP 8.2 + Nginx": "ghcr.io/rwijdan288/xenntzy:node24",
+    "Node.js 18 + PHP 8.2 + Nginx": "ghcr.io/rwijdan288/xenntzy:node18"
   },
   "file_denylist": [],
   "startup": "/start.sh",
